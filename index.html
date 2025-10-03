@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Math - Educational RPG</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <h1 class="game-title">🌟 Mega Math 🌟</h1>
+                <div class="loading-spinner"></div>
+                <p>Loading your magical adventure...</p>
+            </div>
+        </div>
+
+        <!-- Character Creation Screen -->
+        <div id="character-creation" class="screen">
+            <div class="screen-content">
+                <h1>Create Your Hero!</h1>
+                <div class="character-builder">
+                    <div class="character-preview">
+                        <div id="character-avatar" class="avatar">
+                            <div class="avatar-body"></div>
+                            <div class="avatar-head"></div>
+                            <div class="avatar-eyes"></div>
+                        </div>
+                    </div>
+                    <div class="character-options">
+                        <div class="option-group">
+                            <label for="character-name">Hero Name:</label>
+                            <input type="text" id="character-name" placeholder="Enter your name" maxlength="12">
+                        </div>
+                        <div class="option-group">
+                            <label>Choose Your Class:</label>
+                            <div class="class-selection">
+                                <button class="class-btn" data-class="wizard">
+                                    <div class="class-icon">🧙‍♂️</div>
+                                    <span>Wizard</span>
+                                </button>
+                                <button class="class-btn" data-class="knight">
+                                    <div class="class-icon">⚔️</div>
+                                    <span>Knight</span>
+                                </button>
+                                <button class="class-btn" data-class="archer">
+                                    <div class="class-icon">🏹</div>
+                                    <span>Archer</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label>Choose Your Grade Level:</label>
+                            <select id="grade-level">
+                                <option value="1">Grade 1 (Ages 6-7)</option>
+                                <option value="2">Grade 2 (Ages 7-8)</option>
+                                <option value="3">Grade 3 (Ages 8-9)</option>
+                                <option value="4">Grade 4 (Ages 9-10)</option>
+                                <option value="5">Grade 5 (Ages 10-11)</option>
+                                <option value="6">Grade 6 (Ages 11-12)</option>
+                                <option value="7">Grade 7 (Ages 12-13)</option>
+                                <option value="8">Grade 8 (Ages 13-14)</option>
+                                <option value="9">Grade 9 (Ages 14-15)</option>
+                                <option value="10">Grade 10 (Ages 15-16)</option>
+                                <option value="11">Grade 11 (Ages 16-17)</option>
+                                <option value="12">Grade 12 (Ages 17-18)</option>
+                            </select>
+                        </div>
+                        <button id="start-adventure" class="primary-btn" disabled>Start Adventure!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="main-game" class="screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <div class="player-avatar">
+                        <div id="game-avatar" class="avatar">
+                            <div class="avatar-body"></div>
+                            <div class="avatar-head"></div>
+                            <div class="avatar-eyes"></div>
+                        </div>
+                    </div>
+                    <div class="player-stats">
+                        <div class="stat">
+                            <span class="stat-label">Name:</span>
+                            <span id="player-name">Hero</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Level:</span>
+                            <span id="player-level">1</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">XP:</span>
+                            <span id="player-xp">0/100</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Coins:</span>
+                            <span id="player-coins">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button id="world-map-btn" class="control-btn">🗺️ Map</button>
+                    <button id="inventory-btn" class="control-btn">🎒 Inventory</button>
+                    <button id="settings-btn" class="control-btn">⚙️ Settings</button>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div id="world-map" class="game-area active">
+                    <h2>Mystical Math Lands</h2>
+                    <div class="map-container">
+                        <div class="region forest-region" data-region="forest">
+                            <div class="region-icon">🌲</div>
+                            <h3>Enchanted Forest</h3>
+                            <p>Begin your journey here!</p>
+                            <button class="enter-region-btn">Enter</button>
+                        </div>
+                        <div class="region volcano-region locked" data-region="volcano">
+                            <div class="region-icon">🌋</div>
+                            <h3>Fire Mountain</h3>
+                            <p>Locked - Complete Forest first!</p>
+                        </div>
+                        <div class="region ice-region locked" data-region="ice">
+                            <div class="region-icon">❄️</div>
+                            <h3>Frozen Peaks</h3>
+                            <p>Locked - Complete Volcano first!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="battle-screen" class="game-area">
+                    <div class="battle-header">
+                        <h2>Battle!</h2>
+                        <div class="enemy-info">
+                            <div class="enemy-avatar">👹</div>
+                            <div class="enemy-stats">
+                                <div class="enemy-name">Math Monster</div>
+                                <div class="enemy-hp">HP: <span id="enemy-hp">50/50</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="battle-content">
+                        <div class="math-problem">
+                            <h3>Solve this to attack!</h3>
+                            <div id="problem-display" class="problem-display">
+                                <span id="num1">5</span> + <span id="operator">+</span> <span id="num2">3</span> = ?
+                            </div>
+                            <div class="answer-input">
+                                <input type="number" id="math-answer" placeholder="Your answer">
+                                <button id="submit-answer">Submit</button>
+                            </div>
+                            <div id="feedback" class="feedback"></div>
+                        </div>
+                        <div class="battle-actions">
+                            <button id="attack-btn" class="action-btn">⚔️ Attack</button>
+                            <button id="defend-btn" class="action-btn">🛡️ Defend</button>
+                            <button id="run-btn" class="action-btn">🏃 Run</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Screen -->
+        <div id="inventory-screen" class="screen">
+            <div class="screen-content">
+                <h1>Your Inventory</h1>
+                <div class="inventory-grid">
+                    <div class="inventory-item">
+                        <div class="item-icon">⚔️</div>
+                        <div class="item-name">Basic Sword</div>
+                        <div class="item-count">1</div>
+                    </div>
+                    <div class="inventory-item">
+                        <div class="item-icon">🛡️</div>
+                        <div class="item-name">Wooden Shield</div>
+                        <div class="item-count">1</div>
+                    </div>
+                </div>
+                <button id="close-inventory" class="primary-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="math-engine.js"></script>
+    <script src="character-system.js"></script>
+    <script src="combat-system.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
